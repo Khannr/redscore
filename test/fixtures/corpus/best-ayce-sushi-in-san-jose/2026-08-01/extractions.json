@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "promptVersion": "p1",
+  "totalComments": 9,
+  "unextracted": [],
+  "rows": [
+    { "commentId": "c1", "entities": [{ "name": "Kome", "canonical": "Kome", "stance": "recommend", "quote": "Their hamachi is actually fresh", "detailed": true, "closedFlag": false }] },
+    { "commentId": "c2", "entities": [{ "name": "Kome", "canonical": "Kome", "stance": "recommend", "quote": "Kome", "detailed": false, "closedFlag": false }] },
+    { "commentId": "c3", "entities": [{ "name": "Tomi Sushi", "canonical": "Tomi Sushi", "stance": "recommend", "quote": "Tomi Sushi is solid", "detailed": false, "closedFlag": false }] },
+    { "commentId": "c4", "entities": [{ "name": "Kome", "canonical": "Kome", "stance": "recommend", "quote": "Kome is the answer", "detailed": false, "closedFlag": false }] },
+    { "commentId": "c5", "entities": [{ "name": "Sushi Boat", "canonical": "Sushi Boat", "stance": "neutral", "quote": "Sushi Boat closed permanently last year", "detailed": false, "closedFlag": true }] },
+    { "commentId": "c6", "entities": [{ "name": "Kome", "canonical": "Kome", "stance": "recommend", "quote": "still Kome for me", "detailed": false, "closedFlag": false }] },
+    { "commentId": "c7", "entities": [{ "name": "Kome", "canonical": "Kome", "stance": "anti", "quote": "gone downhill, overpriced", "detailed": true, "closedFlag": false }] },
+    { "commentId": "c8", "entities": [{ "name": "Tomi Sushi", "canonical": "Tomi Sushi", "stance": "recommend", "quote": "the nigiri selection is unmatched", "detailed": true, "closedFlag": false }] },
+    { "commentId": "c9", "entities": [{ "name": "Tomi Sushi", "canonical": "Tomi Sushi", "stance": "recommend", "quote": "Tomi Sushi", "detailed": false, "closedFlag": false }] }
+  ]
+}

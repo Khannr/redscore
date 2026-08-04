@@ -1,0 +1,5 @@
+[
+  { "id": "c1", "threadId": "th1", "author": "u1", "body": "Kome. Their hamachi is actually fresh and it's $40", "score": 12, "createdUtc": 1690848000, "parentId": null, "depth": 0 },
+  { "id": "c2", "threadId": "th1", "author": "u2", "body": "Kome", "score": 3, "createdUtc": 1690848000, "parentId": null, "depth": 0 },
+  { "id": "c3", "threadId": "th1", "author": "u3", "body": "Tomi Sushi is solid", "score": 5, "createdUtc": 1690848000, "parentId": null, "depth": 0 }
+]

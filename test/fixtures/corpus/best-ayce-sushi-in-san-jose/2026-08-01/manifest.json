@@ -1,0 +1,12 @@
+{
+  "query": "best ayce sushi in san jose",
+  "slug": "best-ayce-sushi-in-san-jose",
+  "fetchedAt": "2026-08-01T00:00:00.000Z",
+  "locationSub": "SanJose",
+  "threads": [
+    { "id": "th1", "title": "Best AYCE sushi in San Jose?", "subreddit": "SanJose", "url": "https://www.reddit.com/r/SanJose/comments/th1/x/", "score": 120, "numComments": 3, "createdUtc": 1690848000, "relevance": 1, "fitClass": "location", "unexpandedMore": 0, "deletedCount": 1 },
+    { "id": "th2", "title": "AYCE sushi recommendations, San Jose area", "subreddit": "sushi", "url": "https://www.reddit.com/r/sushi/comments/th2/x/", "score": 45, "numComments": 3, "createdUtc": 1753920000, "relevance": 0.8, "fitClass": "topical", "unexpandedMore": 2, "deletedCount": 0 },
+    { "id": "th3", "title": "Good sushi in san jose bay area", "subreddit": "bayarea", "url": "https://www.reddit.com/r/bayarea/comments/th3/x/", "score": 30, "numComments": 3, "createdUtc": 1753920000, "relevance": 0.6, "fitClass": "other", "unexpandedMore": 0, "deletedCount": 0 }
+  ],
+  "skipped": [{ "id": "th9", "reason": "reddit GET /comments/th9 failed: 403" }]
+}

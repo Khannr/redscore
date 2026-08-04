@@ -1,0 +1,90 @@
+{
+  "query": "best ayce sushi in san jose",
+  "corpusDate": "2026-08-01T00:00:00.000Z",
+  "weightsVersion": "w1",
+  "promptVersion": "p1",
+  "model": "gemini-3.1-flash-lite",
+  "totalThreads": 3,
+  "insufficientData": false,
+  "extractionCoverage": 1,
+  "ranked": [
+    {
+      "canonical": "Tomi Sushi",
+      "score": 100,
+      "rawScore": 2.0750919187111982,
+      "authors": 3,
+      "threadsPresent": 2,
+      "threadCoverage": 0.6666666666666666,
+      "positives": 3,
+      "negatives": 0,
+      "confidence": "low",
+      "contested": false,
+      "durable": true,
+      "evidence": [
+        {
+          "quote": "the nigiri selection is unmatched",
+          "permalink": "https://www.reddit.com/comments/th3/_/c8",
+          "upvotes": 9,
+          "stance": "recommend"
+        },
+        {
+          "quote": "Tomi Sushi is solid",
+          "permalink": "https://www.reddit.com/comments/th1/_/c3",
+          "upvotes": 5,
+          "stance": "recommend"
+        },
+        {
+          "quote": "Tomi Sushi",
+          "permalink": "https://www.reddit.com/comments/th3/_/c9",
+          "upvotes": 0,
+          "stance": "recommend"
+        }
+      ]
+    },
+    {
+      "canonical": "Kome",
+      "score": 87,
+      "rawScore": 1.7970510993118411,
+      "authors": 4,
+      "threadsPresent": 3,
+      "threadCoverage": 1,
+      "positives": 3,
+      "negatives": 1,
+      "confidence": "medium",
+      "contested": false,
+      "durable": true,
+      "evidence": [
+        {
+          "quote": "Kome is the answer",
+          "permalink": "https://www.reddit.com/comments/th2/_/c4",
+          "upvotes": 7,
+          "stance": "recommend"
+        },
+        {
+          "quote": "Their hamachi is actually fresh",
+          "permalink": "https://www.reddit.com/comments/th1/_/c1",
+          "upvotes": 12,
+          "stance": "recommend"
+        },
+        {
+          "quote": "Kome",
+          "permalink": "https://www.reddit.com/comments/th1/_/c2",
+          "upvotes": 3,
+          "stance": "recommend"
+        }
+      ]
+    }
+  ],
+  "lowSignal": [],
+  "excludedClosed": [
+    {
+      "canonical": "Sushi Boat",
+      "quote": "Sushi Boat closed permanently last year",
+      "permalink": "https://www.reddit.com/comments/th2/_/c5"
+    }
+  ],
+  "notes": [
+    "2 comment subtree(s) not expanded (API budget cap)",
+    "1 thread(s) skipped during fetch"
+  ]
+}
