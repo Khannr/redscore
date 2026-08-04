@@ -1,0 +1,14 @@
+[
+  { "body": "Kome in Daly City is worth the drive, their hamachi is actually fresh", "parent": null, "expected": [{ "canonical": "Kome", "stance": "recommend" }] },
+  { "body": "+1", "parent": "Tomi Sushi is the best AYCE in the area", "expected": [{ "canonical": "Tomi Sushi", "stance": "recommend" }] },
+  { "body": "this is the answer", "parent": "Izakaya Sushi Ran for quality, KOME for quantity", "expected": [{ "canonical": "Izakaya Sushi Ran", "stance": "recommend" }, { "canonical": "Kome", "stance": "recommend" }] },
+  { "body": "Skip Fuji Buffet, go to Izakaya Sushi Ran instead", "parent": null, "expected": [{ "canonical": "Fuji Buffet", "stance": "anti" }, { "canonical": "Izakaya Sushi Ran", "stance": "recommend" }] },
+  { "body": "Sushi Boat closed permanently last year, RIP", "parent": null, "expected": [{ "canonical": "Sushi Boat", "stance": "neutral" }] },
+  { "body": "Tomi Sushi went downhill after the ownership change, overpriced now", "parent": null, "expected": [{ "canonical": "Tomi Sushi", "stance": "anti" }] },
+  { "body": "whats the lunch price at kome these days?", "parent": null, "expected": [{ "canonical": "Kome", "stance": "neutral" }] },
+  { "body": "KOME > everything else in the south bay", "parent": null, "expected": [{ "canonical": "Kome", "stance": "recommend" }] },
+  { "body": "Second Izakaya Sushi Ran. The dinner nigiri selection is unmatched for $45", "parent": null, "expected": [{ "canonical": "Izakaya Sushi Ran", "stance": "recommend" }] },
+  { "body": "honestly all AYCE sushi is mid, learn to make it at home", "parent": null, "expected": [] },
+  { "body": "my cousin works at Google and says the cafeteria sushi is decent lol", "parent": null, "expected": [] },
+  { "body": "GEN Korean BBQ is a chain but their new location does AYCE sushi too", "parent": null, "expected": [{ "canonical": "GEN Korean BBQ", "stance": "neutral" }] }
+]
