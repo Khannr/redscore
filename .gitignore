@@ -1,0 +1,6 @@
+node_modules/
+corpus/
+cache/
+dist/
+.env
+test/eval/.evalcache/

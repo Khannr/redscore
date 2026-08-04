@@ -1,0 +1,14 @@
+{
+  "version": "w1",
+  "halfLifeDays": 600,
+  "stanceWeights": { "recommend": 1, "anti": -1, "neutral": 0.3 },
+  "specificityBoost": 1.25,
+  "subredditFit": { "location": 1, "topical": 0.85, "other": 0.7 },
+  "relevanceFloor": 0.4,
+  "maxThreads": 12,
+  "minRelevantThreads": 3,
+  "minAuthorsForRanking": 3,
+  "confidence": { "highAuthors": 8, "highCoverage": 0.5, "mediumAuthors": 4 },
+  "contested": { "minEach": 2, "minNegShare": 0.25 },
+  "durableSpanDays": 730
+}
