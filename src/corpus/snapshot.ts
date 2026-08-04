@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ExtractionsFile, Manifest, RawComment } from '../types.js';
 
@@ -13,6 +13,7 @@ export function corpusDir(root: string, slug: string, date: string): string {
 export async function writeCorpus(
   dir: string, manifest: Manifest, commentsByThread: Record<string, RawComment[]>,
 ): Promise<void> {
+  await rm(join(dir, 'threads'), { recursive: true, force: true }); // same-day re-run must not leave orphan thread files
   await mkdir(join(dir, 'threads'), { recursive: true });
   await writeFile(join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2));
   for (const [id, comments] of Object.entries(commentsByThread)) {

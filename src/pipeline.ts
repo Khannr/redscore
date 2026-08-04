@@ -1,4 +1,4 @@
-import { corpusDir, slugify, writeCorpus, writeExtractions } from './corpus/snapshot.js';
+import { corpusDir, readCorpus, slugify, writeCorpus, writeExtractions } from './corpus/snapshot.js';
 import { extractComments } from './extract/extractor.js';
 import { RedditClient } from './reddit/client.js';
 import { fetchThread } from './reddit/fetchThread.js';
@@ -52,4 +52,15 @@ export async function runPipeline(
   await writeExtractions(dir, extractions);
 
   return { dir, report: await scoreCorpus(dir, weights) };
+}
+
+/** Re-run extraction over an existing corpus snapshot (e.g. after a Gemini outage). No Reddit access. */
+export async function extractCorpus(
+  dir: string, env: Pick<PipelineEnv, 'geminiApiKey' | 'root' | 'fetchImpl'>,
+): Promise<void> {
+  const { manifest, comments } = await readCorpus(dir);
+  const parentBodies = new Map(comments.map(c => [c.id, c.body]));
+  const extractions = await extractComments(manifest.query, comments, parentBodies,
+    { apiKey: env.geminiApiKey, root: env.root, fetchImpl: env.fetchImpl });
+  await writeExtractions(dir, extractions);
 }

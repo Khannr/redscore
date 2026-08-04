@@ -16,6 +16,7 @@ Design: `docs/superpowers/specs/2026-08-03-reddit-recommendation-score-design.md
 export REDDIT_CLIENT_ID=... REDDIT_CLIENT_SECRET=... GEMINI_API_KEY=...
 npm run redscore -- run "best all you can eat sushi in san jose"
 npm run redscore -- score corpus/best-all-you-can-eat-sushi-in-san-jose/2026-08-03   # rescore, no network
+npm run redscore -- extract <corpus-dir>   # complete failed extractions, no re-fetch
 npm test        # unit + determinism + golden
 npm run eval    # extraction accuracy vs labeled set (uses Gemini API)
 ```

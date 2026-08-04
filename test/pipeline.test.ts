@@ -2,7 +2,9 @@ import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { runPipeline } from '../src/pipeline.js';
+import { readExtractions } from '../src/corpus/snapshot.js';
+import { extractCorpus, runPipeline } from '../src/pipeline.js';
+import { scoreCorpus } from '../src/score/score.js';
 import { loadWeights } from '../src/score/weights.js';
 
 const post = (id: string, title: string, subreddit: string) =>
@@ -12,11 +14,12 @@ const t1 = (id: string, body: string, author: string) =>
 
 const geminiRows = (rows: unknown) => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(rows) }] } }] });
 
-function stubFetch(): typeof fetch {
+function stubFetch(geminiOk = true): typeof fetch {
   return (async (url: any, init?: any) => {
     const u = String(url);
     if (u.includes('access_token')) return new Response(JSON.stringify({ access_token: 'tok' }), { status: 200 });
     if (u.includes('generativelanguage')) {
+      if (!geminiOk) return new Response('boom', { status: 500 });
       const batch = JSON.parse(/Input comments \(JSON\):\n(.*)$/s.exec(JSON.parse(init.body).contents[0].parts[0].text)![1]);
       return new Response(geminiRows(batch.map((c: any) => ({
         commentId: c.id,
@@ -58,5 +61,25 @@ describe('runPipeline', () => {
     const { scoreCorpus } = await import('../src/score/score.js');
     const again = await scoreCorpus(dir, await loadWeights());
     expect(JSON.stringify(again)).toBe(JSON.stringify(report));
+  });
+
+  it('extractCorpus completes a degraded corpus without re-fetching', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'redscore-'));
+    const weights = await loadWeights();
+    const env = {
+      redditClientId: 'id', redditClientSecret: 'sec', geminiApiKey: 'k',
+      userAgent: 'test-ua', root, now: () => new Date('2026-08-03T00:00:00.000Z'),
+      fetchImpl: stubFetch(false), // Gemini down, Reddit fine
+    };
+    const { dir, report } = await runPipeline('best ayce sushi in san jose', env, weights);
+    expect(report.extractionCoverage).toBe(0);
+    expect((await readExtractions(dir)).unextracted.length).toBeGreaterThan(0);
+
+    await extractCorpus(dir, { geminiApiKey: 'k', root, fetchImpl: stubFetch(true) });
+    const rescored = await scoreCorpus(dir, weights);
+    expect(rescored.extractionCoverage).toBe(1);
+    expect((await readExtractions(dir)).unextracted).toEqual([]);
+    expect(rescored.ranked.length).toBeGreaterThan(0);
+    expect(rescored.ranked[0].canonical).toBe('Kome');
   });
 });

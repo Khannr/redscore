@@ -1,0 +1,5 @@
+{
+  "version": "w1",
+  "halfLifeDays": 600,
+  "stanceWeights": { "recommend": 1, "anti": -1, "neutral": 0.3 }
+}

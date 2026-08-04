@@ -1,5 +1,5 @@
 import { renderReport } from './report/render.js';
-import { runPipeline } from './pipeline.js';
+import { extractCorpus, runPipeline } from './pipeline.js';
 import { scoreCorpus } from './score/score.js';
 import { loadWeights } from './score/weights.js';
 
@@ -30,8 +30,11 @@ async function main(): Promise<void> {
     console.log(`\ncorpus: ${dir}`);
   } else if (cmd === 'score' && arg) {
     console.log(renderReport(await scoreCorpus(arg, weights)));
+  } else if (cmd === 'extract' && arg) {
+    await extractCorpus(arg, { geminiApiKey: requireEnv('GEMINI_API_KEY'), root: process.cwd() });
+    console.log(renderReport(await scoreCorpus(arg, weights)));
   } else {
-    console.log('usage:\n  npm run redscore -- run "<query>"\n  npm run redscore -- score <corpus-dir>');
+    console.log('usage:\n  npm run redscore -- run "<query>"\n  npm run redscore -- score <corpus-dir>\n  npm run redscore -- extract <corpus-dir>');
     process.exitCode = 1;
   }
 }

@@ -13,4 +13,8 @@ describe('loadWeights', () => {
   it('rejects a weights file with no version', async () => {
     await expect(loadWeights('test/fixtures/bad-weights.json')).rejects.toThrow(/version/);
   });
+
+  it('rejects a weights file missing a downstream field, naming it', async () => {
+    await expect(loadWeights('test/fixtures/incomplete-weights.json')).rejects.toThrow(/specificityBoost/);
+  });
 });
