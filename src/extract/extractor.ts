@@ -46,7 +46,7 @@ export async function extractComments(
     const parent = parentBody ? parentBody.slice(0, 200) : null;
     const key = cacheKey(GEMINI_MODEL, PROMPT_VERSION, c.body, parent);
     const cached = await readCached(opts.root, key);
-    if (cached) rows.push(cached);
+    if (cached) rows.push({ ...cached, commentId: c.id });
     else pending.push({ comment: c, key, parent });
   }
 

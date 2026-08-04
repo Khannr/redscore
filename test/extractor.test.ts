@@ -43,6 +43,25 @@ describe('extractComments', () => {
     expect(r.rows).toEqual([row]);
   });
 
+  it('re-attributes a cache hit to the requesting comment id', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'redscore-'));
+    let apiCalls = 0;
+    const entities = [{ name: 'Kome', canonical: 'Kome', stance: 'recommend', quote: 'Kome is great', detailed: false, closedFlag: false }];
+    const fetchImpl = (async () => {
+      apiCalls++;
+      return geminiResponse([{ commentId: 'c1', entities }]);
+    }) as typeof fetch;
+    const parents = new Map([['p1', 'Kome is great']]);
+
+    await extractComments('q', [comment('c1', '+1', 'p1')], parents, { apiKey: 'k', root, fetchImpl });
+    expect(apiCalls).toBe(1);
+
+    // c2 has identical body+parent → served from c1's cached row, re-attributed to c2
+    const second = await extractComments('q', [comment('c2', '+1', 'p1')], parents, { apiKey: 'k', root, fetchImpl });
+    expect(apiCalls).toBe(1); // no additional API call
+    expect(second.rows).toEqual([{ commentId: 'c2', entities }]);
+  });
+
   it('marks a batch unextracted after retry exhaustion and fills missing rows as empty', async () => {
     const root = await mkdtemp(join(tmpdir(), 'redscore-'));
     let calls = 0;
